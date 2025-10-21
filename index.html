@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Interactive Sunglasses Try-On</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 2rem;
+    margin: 0;
+  }
+  .container {
+    display: flex;
+    gap: 2rem;
+    max-width: 1100px;
+  }
+  /* LEFT SIDE: IMAGE + OVERLAYS + SLIDESHOW */
+  .left {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .cropped-image {
+    width: 400px;
+    height: auto;
+  }
+  .overlay {
+    position: absolute;
+    top: 120px; /* adjust vertically for sunglasses placement */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px; /* adjust size */
+    display: none;
+    pointer-events: none; /* makes sure clicks pass through */
+  }
+  .slideshow {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    overflow-x: auto;
+  }
+  .slideshow img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    cursor: pointer;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    transition: transform 0.3s ease;
+  }
+  .slideshow img:hover {
+    transform: scale(1.05);
+    border-color: #000;
+  }
+  /* RIGHT SIDE: PRODUCT INFO */
+  .right {
+    max-width: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+  }
+  .right h2 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+  }
+  .right p {
+    margin: 0.3rem 0;
+    font-size: 1rem;
+  }
+  .right button {
+    margin-top: 1rem;
+    padding: 0.8rem 1.7rem;
+    font-size: 0.9rem;
+    background: #000;
+    color: #fff;
+    border: none;
+    border-radius: 9999px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all 0.3s ease;
+  }
+  .right button:hover {
+    background: #333;
+    transform: scale(1.03);
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="left">
+    <!-- Base image of the man -->
+    <img src="https://freight.cargo.site/t/original/i/N2608304046612509040327703081155/gentle-monster-bare-face.png" class="cropped-image" alt="Bare Face">
+
+    <!-- Overlay sunglasses -->
+    <img src="https://freight.cargo.site/t/original/i/D2610324084328333928688196734987/Pair1.png" class="overlay" id="overlay1">
+    <img src="https://freight.cargo.site/t/original/i/E2610324084309887184614487183371/Pair2.png" class="overlay" id="overlay2">
+    <img src="https://freight.cargo.site/t/original/i/M2610324084291440440540777631755/Pair3.png" class="overlay" id="overlay3">
+    <img src="https://freight.cargo.site/t/original/i/P2610324084272993696467068080139/Pair4.png" class="overlay" id="overlay4">
+    <img src="https://freight.cargo.site/t/original/i/W2610323580178818394206151069707/Pair5.png" class="overlay" id="overlay5">
+    <img src="https://freight.cargo.site/t/original/i/B2610323580160371650132441518091/Pair6.png" class="overlay" id="overlay6">
+    <img src="https://freight.cargo.site/t/original/i/C2610323580141924906058731966475/Pair7.png" class="overlay" id="overlay7">
+    <img src="https://freight.cargo.site/t/original/i/V2610323580105031417911312863243/Pair8.png" class="overlay" id="overlay8">
+    <img src="https://freight.cargo.site/t/original/i/M2610323580123478161985022414859/Pair9.png" class="overlay" id="overlay9">
+    <img src="https://freight.cargo.site/t/original/i/V2610323580086584673837603311627/Pair10.png" class="overlay" id="overlay10">
+    <img src="https://freight.cargo.site/t/original/i/U2610323580068137929763893760011/Pair11.png" class="overlay" id="overlay11">
+    <img src="https://freight.cargo.site/t/original/i/O2610323580049691185690184208395/Pair12.png" class="overlay" id="overlay12">
+
+    <!-- Slideshow -->
+    <div class="slideshow">
+      <img src="https://freight.cargo.site/t/original/i/D2610324084328333928688196734987/Pair1.png" data-name="Pair 1" data-material="Acetate" data-price="€250">
+      <img src="https://freight.cargo.site/t/original/i/E2610324084309887184614487183371/Pair2.png" data-name="Pair 2" data-material="Metal" data-price="€320">
+      <img src="https://freight.cargo.site/t/original/i/M2610324084291440440540777631755/Pair3.png" data-name="Pair 3" data-material="Acetate & Metal" data-price="€280">
+      <img src="https://freight.cargo.site/t/original/i/P2610324084272993696467068080139/Pair4.png" data-name="Pair 4" data-material="Acetate" data-price="€260">
+      <img src="https://freight.cargo.site/t/original/i/W2610323580178818394206151069707/Pair5.png" data-name="Pair 5" data-material="Metal" data-price="€350">
+      <img src="https://freight.cargo.site/t/original/i/B2610323580160371650132441518091/Pair6.png" data-name="Pair 6" data-material="Acetate" data-price="€270">
+      <img src="https://freight.cargo.site/t/original/i/C2610323580141924906058731966475/Pair7.png" data-name="Pair 7" data-material="Metal" data-price="€300">
+      <img src="https://freight.cargo.site/t/original/i/V2610323580105031417911312863243/Pair8.png" data-name="Pair 8" data-material="Acetate & Metal" data-price="€320">
+      <img src="https://freight.cargo.site/t/original/i/M2610323580123478161985022414859/Pair9.png" data-name="Pair 9" data-material="Acetate" data-price="€280">
+      <img src="https://freight.cargo.site/t/original/i/V2610323580086584673837603311627/Pair10.png" data-name="Pair 10" data-material="Metal" data-price="€310">
+      <img src="https://freight.cargo.site/t/original/i/U2610323580068137929763893760011/Pair11.png" data-name="Pair 11" data-material="Acetate" data-price="€330">
+      <img src="https://freight.cargo.site/t/original/i/O2610323580049691185690184208395/Pair12.png" data-name="Pair 12" data-material="Metal" data-price="€400">
+    </div>
+  </div>
+
+  <div class="right">
+    <h2 id="productName">Select a Pair</h2>
+    <p id="productMaterial"></p>
+    <p id="productPrice"></p>
+    <button>Add to cart</button>
+  </div>
+</div>
+
+<script>
+const overlays = document.querySelectorAll('.overlay');
+const slides = document.querySelectorAll('.slideshow img');
+const nameEl = document.getElementById('productName');
+const materialEl = document.getElementById('productMaterial');
+const priceEl = document.getElementById('productPrice');
+
+slides.forEach((slide, i) => {
+  slide.addEventListener('click', () => {
+    overlays.forEach(o => o.style.display = 'none'); // hide all
+    document.getElementById('overlay' + (i + 1)).style.display = 'block'; // show clicked pair
+    nameEl.textContent = slide.dataset.name;
+    materialEl.textContent = 'Material: ' + slide.dataset.material;
+    priceEl.textContent = 'Price: ' + slide.dataset.price;
+  });
+});
+</script>
+</body>
+</html>
